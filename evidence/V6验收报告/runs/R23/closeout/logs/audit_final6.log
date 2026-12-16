@@ -1,0 +1,326 @@
+ExtraReview.sharpA : ∀ (Φ : (Fin 187 → Bool) ≃ (Fin 17 → Fin 2048)),
+  J2Joint 187 255 (ReadoutJoint.jointBit Φ) < 202 - 1 / 40
+ExtraReview.bound_alg : ∀ (x h v l : ℚ),
+  51 ≤ x → x ≤ 185 * h → x ≤ l → v ≤ 751 * x - 35598 → 0 ≤ h → l ^ 2 ≤ h * v → 17799 / 52355 ≤ h
+ExtraReview.missedMI : ∀ (k : ℕ) [inst : NeZero k] (est : (Finset ℕ → ℚ → ℚ) → ℝ),
+  ↑k / 2 ≤
+    max |est (rotLaw maskA k) - MathlibEnv.mutualInfo (rotJoint maskA k)|
+      |est (rotLaw maskB k) - MathlibEnv.mutualInfo (rotJoint maskB k)|
+MathlibEnv.V6R23Close.PathWeights.iterVec_at_state : ∀ (t : ℕ) (q : Q),
+  iterVec (toMachine eQ step0 step1) (pushPi eQ pi) t (eQ q) = pi q * Profile.g (t + 1) q
+MathlibEnv.V6R23Close.PathWeights.signed_and_mass : ∀ (N : ℕ) (i : Fin N) (q : Q),
+  ∑ p, pushPi eQ pi p * lagWeight (toMachine eQ step0 step1) N i p (eQ q) = pi q * Profile.g (N - ↑i) q ∧
+    ∑ p, pushPi eQ pi p * kernelWord (toMachine eQ step0 step1) N p (eQ q) = pi q
+MathlibEnv.V6R23Close.PathWeights.wordScore : (N : ℕ) → Fin N → (Q → ℝ) → ℝ
+MathlibEnv.V6R23Close.PathWeights.wordScore_eq : ∀ (N : ℕ) (i : Fin N) (h : Q → ℝ),
+  MathlibEnv.V6R23Close.PathWeights.wordScore N i h = ∑ q, ↑(pi q) * (2 * ↑(Profile.g (N - ↑i) q) * h q - h q ^ 2)
+@MathlibEnv.V6R23Close.Energy.sealLoss : {n k : ℕ} → ((Fin n → Bool) → Fin k) → ℕ → ℚ
+@MathlibEnv.V6R23Close.Energy.total_loss : ∀ {n k : ℕ} (f : (Fin n → Bool) → Fin k),
+  ∑ t ∈ Finset.range n, MathlibEnv.V6R23Close.Energy.sealLoss f t = ↑n - RateBlock.blockW f
+@MathlibEnv.V6R23Close.Energy.lower_of_loss : ∀ {n k : ℕ} (f : (Fin n → Bool) → Fin k),
+  Function.Surjective f →
+    ∀ (E : ℕ → ℚ),
+      E 0 = 1 →
+        ∀ (M : ℕ),
+          1 ≤ M →
+            (∀ t < M,
+                SyncBlock.Davg n * (E t - E (t + 1)) ≤
+                  (if t = 0 then 1 / 2 else 0) + MathlibEnv.V6R23Close.Energy.sealLoss f t) →
+              (1 + RateBlock.blockW f) / SyncBlock.Davg n ≤ E M
+@MathlibEnv.V6R23Close.EnergyGeneric.preMass : {Q : Type u_1} →
+  [Fintype Q] → [DecidableEq Q] → (Q → Q) → (Q → ℚ) → Q → ℚ
+@MathlibEnv.V6R23Close.EnergyGeneric.preMassV : {Q : Type u_1} →
+  [Fintype Q] → [DecidableEq Q] → (Q → Q) → (Q → ℚ) → Q → ℚ
+@MathlibEnv.V6R23Close.EnergyGeneric.half_preMass_sq : ∀ {Q : Type u_1} [inst : Fintype Q] [inst_1 : DecidableEq Q]
+  (s0 s1 : Q → Q) (π : Q → ℚ),
+  QIsStationary s0 s1 π → ∀ (G : Q → ℚ), ∑ p, π p / 2 * (G (s0 p) ^ 2 + G (s1 p) ^ 2) = ∑ q, π q * G q ^ 2
+@MathlibEnv.V6R23Close.EnergyGeneric.stepLoss_zero : ∀ {Q : Type u_1} [inst : Fintype Q] [inst_1 : DecidableEq Q]
+  (s0 s1 : Q → Q) (π g : Q → ℚ),
+  QIsStationary s0 s1 π →
+    ∑ q, π q = 1 →
+      (∀ (q : Q), QU s0 s1 π q = π q * g q) →
+        1 - ∑ q, π q * g q ^ 2 = ∑ p, π p / 2 * ((1 - g (s1 p)) ^ 2 + (-1 - g (s0 p)) ^ 2)
+@MathlibEnv.V6R23Close.EnergyGeneric.stepLoss_two : ∀ {Q : Type u_1} [inst : Fintype Q] [inst_1 : DecidableEq Q]
+  (s0 s1 : Q → Q) (π f g : Q → ℚ),
+  QIsStationary s0 s1 π →
+    (∀ (q : Q), QAdvance s0 s1 (fun p => π p * f p) q = π q * g q) →
+      ∑ q, π q * f q ^ 2 - ∑ q, π q * g q ^ 2 = ∑ p, π p / 2 * ((f p - g (s0 p)) ^ 2 + (f p - g (s1 p)) ^ 2)
+MathlibEnv.V6R23Close.EnergyGeneric.energy_telescope : ∀ (E L : ℕ → ℚ),
+  (∀ (t : ℕ), E t - E (t + 1) = L t) → ∀ (M : ℕ), E M = E 0 - ∑ t ∈ Finset.range M, L t
+@MathlibEnv.V6R23Close.EnergyBudget.sealBudget : ∀ {n k : ℕ} (f : (Fin n → Bool) → Fin k),
+  ∑ t ∈ Finset.range n, MathlibEnv.V6R23Close.Energy.sealLoss f t = ↑n - RateBlock.blockW f
+@MathlibEnv.V6R23Close.EnergyBudget.sealLoss_nonneg : ∀ {n k : ℕ} {f : (Fin n → Bool) → Fin k},
+  Function.Surjective f → ∀ (t : ℕ), 0 ≤ MathlibEnv.V6R23Close.Energy.sealLoss f t
+@MathlibEnv.V6R23Close.EnergyBudget.sealLoss_le_one : ∀ {n k : ℕ} (f : (Fin n → Bool) → Fin k) (t : ℕ),
+  MathlibEnv.V6R23Close.Energy.sealLoss f t ≤ 1
+@MathlibEnv.V6R23Close.EnergyBudget.Davg_mul_syncPi_fresh : ∀ {n k K : ℕ} (hn : 1 ≤ n) (f : (Fin n → Bool) → Fin k)
+  (a : SyncBlock.Queue k K), SyncBlock.Davg n * SyncBlock.syncPi hn f (SyncBlock.SyncQ.fresh a) = SyncBlock.qWeight f a
+@MathlibEnv.V6R23Close.EnergyBudget.Davg_mul_syncPi_wait : ∀ {n k K : ℕ} (hn : 1 ≤ n) (f : (Fin n → Bool) → Fin k)
+  (a : SyncBlock.WaitQ k K), SyncBlock.Davg n * SyncBlock.syncPi hn f (SyncBlock.SyncQ.wait a) = SyncBlock.qWeight f ↑a
+@MathlibEnv.V6R23Close.EnergyBudget.Davg_mul_syncPi_run : ∀ {n k K : ℕ} (hn : 1 ≤ n) (f : (Fin n → Bool) → Fin k)
+  (φ : Bool) (w : RateBlock.Prefix n) (a : SyncBlock.Queue k K),
+  SyncBlock.Davg n * SyncBlock.syncPi hn f (SyncBlock.SyncQ.run φ w a) = (2 ^ (↑w.fst + 1))⁻¹ * SyncBlock.qWeight f a
+MathlibEnv.V6R23Close.EnergyBudget.sum_prefix_weight : ∀ (n : ℕ), ∑ w, (2 ^ (↑w.fst + 1))⁻¹ = ↑n / 2
+@MathlibEnv.V6R23Close.EnergyBudget.Davg_sum_run : ∀ {n k K : ℕ} (hn : 1 ≤ n) (f : (Fin n → Bool) → Fin k),
+  1 ≤ K → ∑ φ, ∑ w, ∑ a, SyncBlock.Davg n * SyncBlock.syncPi hn f (SyncBlock.SyncQ.run φ w a) = ↑n
+MathlibEnv.V6R23Close.RealReadout.ReadheadR : ℕ → (j : ℕ) → ((Fin 187 → Bool) → (Fin j → Bool) → ℝ) → Prop
+MathlibEnv.V6R23Close.RealReadout.FamilyReadheadR : ℕ → ((j : Fin 15) → (Fin 187 → Bool) → (Fin ↑j → Bool) → ℝ) → Prop
+MathlibEnv.V6R23Close.RealReadout.evalFamilyR : (Fin 187 → Bool) ≃ (Fin 17 → Fin 2048) →
+  ((j : Fin 15) → (Fin 187 → Bool) → (Fin ↑j → Bool) → ℝ) → Q → ℝ
+MathlibEnv.V6R23Close.RealReadout.scoreLagR : (Fin 187 → Bool) ≃ (Fin 17 → Fin 2048) →
+  ℕ → ((j : Fin 15) → (Fin 187 → Bool) → (Fin ↑j → Bool) → ℝ) → ℝ
+MathlibEnv.V6R23Close.RealReadout.phaseScoreR : (Fin 187 → Bool) ≃ (Fin 17 → Fin 2048) →
+  (j : Fin 15) → ℕ → ((Fin 187 → Bool) → (Fin ↑j → Bool) → ℝ) → ℝ
+MathlibEnv.V6R23Close.RealReadout.real_bridge_sum_le_JdPhi : ∀ (Φ : (Fin 187 → Bool) ≃ (Fin 17 → Fin 2048)) (d : ℕ),
+  1 ≤ d →
+    ∀ {hh : ℕ → (j : Fin 15) → (Fin 187 → Bool) → (Fin ↑j → Bool) → ℝ},
+      (∀ (m : ℕ) (j : Fin 15), MathlibEnv.V6R23Close.RealReadout.ReadheadR d (↑j) (hh m j)) →
+        ∑ m ∈ Finset.range 269, MathlibEnv.V6R23Close.RealReadout.scoreLagR Φ (m + 1) (hh (m + 1)) ≤
+          ↑(ReadoutBridge.JdPhi Φ d)
+MathlibEnv.V6R23Close.RealReadout.real_bridge_sum_eq_JdPhi : ∀ (Φ : (Fin 187 → Bool) ≃ (Fin 17 → Fin 2048)) (d : ℕ),
+  1 ≤ d →
+    (∀ (hh : ℕ → (j : Fin 15) → (Fin 187 → Bool) → (Fin ↑j → Bool) → ℝ),
+        (∀ (m : ℕ) (j : Fin 15), MathlibEnv.V6R23Close.RealReadout.ReadheadR d (↑j) (hh m j)) →
+          ∑ m ∈ Finset.range 269, MathlibEnv.V6R23Close.RealReadout.scoreLagR Φ (m + 1) (hh (m + 1)) ≤
+            ↑(ReadoutBridge.JdPhi Φ d)) ∧
+      ∃ hh,
+        (∀ (m : ℕ) (j : Fin 15), MathlibEnv.V6R23Close.RealReadout.ReadheadR d (↑j) (hh m j)) ∧
+          ∑ m ∈ Finset.range 269, MathlibEnv.V6R23Close.RealReadout.scoreLagR Φ (m + 1) (hh (m + 1)) =
+            ↑(ReadoutBridge.JdPhi Φ d)
+MathlibEnv.V6R23Close.RealReadout.path_sup_sum_eq_JdPhi : ∀ (Φ : (Fin 187 → Bool) ≃ (Fin 17 → Fin 2048)) (d : ℕ),
+  1 ≤ d →
+    (∀ (hh : ℕ → (j : Fin 15) → (Fin 187 → Bool) → (Fin ↑j → Bool) → ℝ),
+        (∀ (m : ℕ) (j : Fin 15), MathlibEnv.V6R23Close.RealReadout.ReadheadR d (↑j) (hh m j)) →
+          ∑ m ∈ Finset.range 269,
+              MathlibEnv.V6R23Close.PathWeights.wordScore 269 ⟨268 - m, ⋯⟩
+                (MathlibEnv.V6R23Close.RealReadout.evalFamilyR Φ (hh (m + 1))) ≤
+            ↑(ReadoutBridge.JdPhi Φ d)) ∧
+      ∃ hh,
+        (∀ (m : ℕ) (j : Fin 15), MathlibEnv.V6R23Close.RealReadout.ReadheadR d (↑j) (hh m j)) ∧
+          ∑ m ∈ Finset.range 269,
+              MathlibEnv.V6R23Close.PathWeights.wordScore 269 ⟨268 - m, ⋯⟩
+                (MathlibEnv.V6R23Close.RealReadout.evalFamilyR Φ (hh (m + 1))) =
+            ↑(ReadoutBridge.JdPhi Φ d)
+MathlibEnv.V6R23Close.RealReadout.wordScore_eq_scoreLagR : ∀ (Φ : (Fin 187 → Bool) ≃ (Fin 17 → Fin 2048)) (m : ℕ)
+  (hm1 : 1 ≤ m) (hm : m ≤ 269) (h : (j : Fin 15) → (Fin 187 → Bool) → (Fin ↑j → Bool) → ℝ),
+  MathlibEnv.V6R23Close.PathWeights.wordScore 269 ⟨269 - m, ⋯⟩ (MathlibEnv.V6R23Close.RealReadout.evalFamilyR Φ h) =
+    MathlibEnv.V6R23Close.RealReadout.scoreLagR Φ m h
+MathlibEnv.V6R23Close.RealConsequences.JdPhi_two_eq_J2Joint : ∀ (Φ : (Fin 187 → Bool) ≃ (Fin 17 → Fin 2048)),
+  ReadoutBridge.JdPhi Φ 2 = J2Joint 187 255 (ReadoutJoint.jointBit Φ)
+MathlibEnv.V6R23Close.RealConsequences.JdPhi_two_lt : ∀ (Φ : (Fin 187 → Bool) ≃ (Fin 17 → Fin 2048)),
+  ReadoutBridge.JdPhi Φ 2 < 202 - 1 / 40
+MathlibEnv.V6R23Close.RealConsequences.JdPhi_jointCodePhi_three : ReadoutBridge.JdPhi jointCodePhi 3 = 12943 / 64
+MathlibEnv.V6R23Close.RealConsequences.JdPhi_jointCodePhi_two_lt_three : ReadoutBridge.JdPhi jointCodePhi 2 <
+  ReadoutBridge.JdPhi jointCodePhi 3
+MathlibEnv.V6R23Close.RealConsequences.JdPhi_jointCodePhi_three_eq_real_total : ReadoutBridge.JdPhi jointCodePhi 3 =
+  ∑ i ∈ Finset.range 269, ∑ q, pi q * Profile.g (i + 1) q ^ 2
+MathlibEnv.V6R23Close.SyncEfficiency.exists_efficient_block_strict : ∀ (δ : ℝ),
+  0 < δ →
+    ∃ n k f,
+      1 ≤ n ∧
+        2 ≤ k ∧
+          Function.Surjective f ∧ 0 < ↑(blockW f) ∧ 2 - δ < (↑n + 1) / (↑n + 3 / 2) * (↑(blockW f) / Real.log (2 * ↑k))
+MathlibEnv.V6R23Close.SyncEfficiency.good_blocks_of_all_family : (∀ (n k : ℕ) (f : (Fin n → Bool) → Fin k),
+    1 ≤ n → 2 ≤ k → Function.Surjective f → SyncBlockFamily n k f) →
+  ∀ (δ : ℝ),
+    0 < δ →
+      ∃ n k f,
+        1 ≤ n ∧
+          2 ≤ k ∧
+            Function.Surjective f ∧
+              SyncBlockFamily n k f ∧ 2 - δ < (↑n + 1) / (↑n + 3 / 2) * (↑(blockW f) / Real.log (2 * ↑k))
+MathlibEnv.V6R23Close.SyncLimit.SyncCapacityTarget : Prop
+MathlibEnv.V6R23Close.SyncLimit.syncRateC_div_log_tendsto_of_all_lower : (∀ (n k : ℕ) (f : (Fin n → Bool) → Fin k)
+    (hn : 1 ≤ n), 2 ≤ k → Function.Surjective f → SyncLower.SyncMachineLower hn f) →
+  Filter.Tendsto (fun r => syncRateC r / Real.log ↑r) Filter.atTop (nhds 2)
+MathlibEnv.V6R23Close.SyncLimit.syncRateC_div_log_tendsto_of_all_family : (∀ (n k : ℕ) (f : (Fin n → Bool) → Fin k),
+    1 ≤ n → 2 ≤ k → Function.Surjective f → SyncBlockFamily n k f) →
+  Filter.Tendsto (fun r => syncRateC r / Real.log ↑r) Filter.atTop (nhds 2)
+MathlibEnv.V6R23Close.SyncLimit.syncRateC_div_log_tendsto : (∀ (n k : ℕ) (f : (Fin n → Bool) → Fin k) (hn : 1 ≤ n),
+    2 ≤ k → Function.Surjective f → SyncLower.SyncMachineLower hn f) →
+  Filter.Tendsto (fun r => syncRateC r / Real.log ↑r) Filter.atTop (nhds 2)
+MathlibEnv.V6R23Close.SyncLimit.syncRateC_div_log_tendsto_is_target : (∀ (n k : ℕ) (f : (Fin n → Bool) → Fin k)
+    (hn : 1 ≤ n), 2 ≤ k → Function.Surjective f → SyncLower.SyncMachineLower hn f) →
+  MathlibEnv.V6R23Close.SyncLimit.SyncCapacityTarget
+..\plan_v6\runs\R23\closeout\Audit.lean:234:71: warning: Variable name `hk` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hk
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+joint_high_gt_five_sixteenths : ∀ (Φ : (Fin 187 → Bool) ≃ (Fin 17 → Fin 2048)),
+  5 / 16 < ∑ j, ReadoutJoint.highEnergy fun x => ReadoutJoint.sgn (ReadoutJoint.jointBit Φ j x)
+joint_J2_strict_gap : ∀ (Φ : (Fin 187 → Bool) ≃ (Fin 17 → Fin 2048)),
+  J2Joint 187 255 (ReadoutJoint.jointBit Φ) < 206843 / 1024
+joint_J2_lt_202 : ∀ (Φ : (Fin 187 → Bool) ≃ (Fin 17 → Fin 2048)), J2Joint 187 255 (ReadoutJoint.jointBit Φ) < 202
+jointCode_J2 : JdJoint 2 = J2Joint 187 255 (ReadoutJoint.jointBit jointCodePhi) ∧ JdJoint 2 = 889 / 8
+jointCode_J3_full : JdJoint 3 = 12943 / 64
+ReadoutBridge.bridge_sum_eq_JdPhi : ∀ (Φ : (Fin 187 → Bool) ≃ (Fin 17 → Fin 2048)) (d : ℕ),
+  1 ≤ d →
+    (∀ (h : ℕ → (j : Fin 15) → (Fin 187 → Bool) → (Fin ↑j → Bool) → ℚ),
+        (∀ (m : ℕ) (j : Fin 15), ReadoutBridge.ReadheadLE d (↑j) (h m j)) →
+          ∑ m ∈ Finset.range 269, ReadoutBridge.scoreLag Φ (m + 1) (h (m + 1)) ≤ ReadoutBridge.JdPhi Φ d) ∧
+      ∃ h,
+        (∀ (m : ℕ) (j : Fin 15), ReadoutBridge.ReadheadLE d (↑j) (h m j)) ∧
+          ∑ m ∈ Finset.range 269, ReadoutBridge.scoreLag Φ (m + 1) (h (m + 1)) = ReadoutBridge.JdPhi Φ d
+ReadoutBridge.bridge_sum_eq_JdJoint : ∀ (d : ℕ),
+  1 ≤ d →
+    (∀ (h : ℕ → (j : Fin 15) → (Fin 187 → Bool) → (Fin ↑j → Bool) → ℚ),
+        (∀ (m : ℕ) (j : Fin 15), ReadoutBridge.ReadheadLE d (↑j) (h m j)) →
+          ∑ m ∈ Finset.range 269, ReadoutBridge.scoreLag jointCodePhi (m + 1) (h (m + 1)) ≤ JdJoint d) ∧
+      ∃ h,
+        (∀ (m : ℕ) (j : Fin 15), ReadoutBridge.ReadheadLE d (↑j) (h m j)) ∧
+          ∑ m ∈ Finset.range 269, ReadoutBridge.scoreLag jointCodePhi (m + 1) (h (m + 1)) = JdJoint d
+rotLaw_eq : ∀ (k : ℕ) [inst : NeZero k] (U : Finset ℕ) (v : ℚ), rotLaw maskA k U v = rotLaw maskB k U v
+rot_card_A : ∀ (k : ℕ), Fintype.card (RotSt maskA k) = 40 ^ k
+rot_card_B : ∀ (k : ℕ), Fintype.card (RotSt maskB k) = 40 ^ k
+rotMI_eq_mutualInfo : ∀ (m : Fin 16 → Fin 8) (k : ℕ), rotMI m k = MathlibEnv.mutualInfo (rotJoint m k)
+rotating_scorecard_separation : ∀ (k : ℕ) [inst : NeZero k],
+  RotatingMachinesGood k ∧ RotatingParityLaws k ∧ RotatingFixedTask k ∧ rotGram maskA k = 1 / 8 ∧ rotGram maskB k = 0
+cover_to_block : ∀ (n D : ℕ),
+  1 ≤ n →
+    2 * D < n →
+      ∃ k,
+        2 ≤ k ∧
+          ∃ f,
+            Function.Surjective f ∧
+              k ≤
+                  (n + 1) *
+                    ((2 ^ n + ∑ i ∈ Finset.range (D + 1), n.choose i - 1) / ∑ i ∈ Finset.range (D + 1), n.choose i) ∧
+                blockW f ≥ ↑n * (1 - 2 * ↑D / ↑n) ^ 2
+rateC_eq_sSup_tsum : ∀ (r : ℕ),
+  1 ≤ r →
+    rateC r =
+      sSup
+        {x |
+          ∃ r' M π,
+            r' ≤ r ∧
+              M.StronglyConnected ∧
+                M.IsStationary π ∧
+                  (∀ (q : Fin r'), 0 < π q) ∧
+                    (Summable fun m => ↑(M.lamM π (m + 1))) ∧ x = ∑' (m : ℕ), ↑(M.lamM π (m + 1))}
+rateC_div_log_tendsto : Filter.Tendsto (fun r => rateC r / Real.log ↑r) Filter.atTop (nhds 2)
+@WindowRate.avgLag_tendsto : ∀ {r : ℕ → ℕ} {a : ℝ} (ha0 : 0 ≤ a),
+  (∀ (h : ℕ), 1 ≤ r h) →
+    Filter.Tendsto (fun h => Real.log ↑(r h) / ↑h) Filter.atTop (nhds a) →
+      Filter.Tendsto (fun h => WindowRate.avgLag (r h) h) Filter.atTop (nhds (WindowRate.tOf a ha0 ^ 2))
+Renewal.wR_sq_hasSum : HasSum (fun k => Renewal.wR (k + 1) ^ 2) (29 / 31)
+SyncExact.sync_condMean_all : ∀ (m : ℕ),
+  1 ≤ m →
+    ∀ (q : Sync.QS),
+      Sync.u (m - 1) q / Sync.syncPi q = if m ≤ SyncExact.R q then Sync.g m q else 7 / 8 * Renewal.w (m - SyncExact.R q)
+SyncExact.syncLam_hasSum_exact : HasSum (fun m => ↑(SyncScore.syncLam (m + 1))) (201103 / 992)
+SyncExact.sync_tail_all_pos : ∀ (m : ℕ), 287 ≤ m → 0 < SyncScore.syncLam m
+@SyncBlock.card_syncQ_le : ∀ {n k K : ℕ},
+  1 ≤ n → 1 ≤ K → Fintype.card (SyncBlock.SyncQ n k K) ≤ (2 * k) ^ K * 2 ^ (n + 1)
+@SyncBlock.sync_stationary : ∀ {n k K : ℕ} (hn : 1 ≤ n) (f : (Fin n → Bool) → Fin k),
+  1 ≤ K → QIsStationary (SyncBlock.step0 hn f) (SyncBlock.step1 hn f) (SyncBlock.syncPi hn f)
+@SyncBlock.sync_stronglyConnected : ∀ {n k K : ℕ} (hn : 1 ≤ n),
+  1 ≤ K →
+    ∀ (f : (Fin n → Bool) → Fin k),
+      Function.Surjective f → QStronglyConnected (SyncBlock.step0 hn f) (SyncBlock.step1 hn f)
+@SyncBlock.feed_syncWord_unique : ∀ {n k K : ℕ} (hn : 1 ≤ n),
+  1 ≤ K →
+    ∀ (f : (Fin n → Bool) → Fin k) (p q : SyncBlock.SyncQ n k K),
+      SyncBlock.feed hn f p (SyncBlock.syncWord n K) = SyncBlock.feed hn f q (SyncBlock.syncWord n K)
+syncRateC_le_rateC : ∀ (r : ℕ), syncRateC r ≤ rateC r
+@SyncLower.syncMachine : {n k K : ℕ} →
+  1 ≤ n → 1 ≤ K → ((Fin n → Bool) → Fin k) → MathlibEnv.V6R21.Machine (Fintype.card (SyncBlock.SyncQ n k K))
+@SyncLower.syncMachine_isStationary : ∀ {n k K : ℕ} (hn : 1 ≤ n) (hK : 1 ≤ K) (f : (Fin n → Bool) → Fin k),
+  (SyncLower.syncMachine hn hK f).IsStationary (SyncLower.syncMachinePi hn hK f)
+@SyncLower.syncMachine_isSyncWord : ∀ {n k K : ℕ} (hn : 1 ≤ n) (hK : 1 ≤ K) (f : (Fin n → Bool) → Fin k),
+  IsSyncWord (SyncLower.syncMachine hn hK f) (SyncBlock.syncWord n K)
+@SyncLower.SyncMachineLower : {n k : ℕ} → 1 ≤ n → ((Fin n → Bool) → Fin k) → Prop
+@SyncLower.syncMachineLower_of_readhead : ∀ {n k : ℕ} (hn : 1 ≤ n),
+  2 ≤ k →
+    ∀ (f : (Fin n → Bool) → Fin k),
+      Function.Surjective f →
+        ∀ (g : (K : ℕ) → 1 ≤ K → ℕ → SyncBlock.SyncQ n k K → ℚ),
+          (∀ (K : ℕ) (hK : 1 ≤ K) (q : SyncBlock.SyncQ n k K),
+              QU (SyncBlock.step0 hn f) (SyncBlock.step1 hn f) (SyncBlock.syncPi hn f) q =
+                SyncBlock.syncPi hn f q * g K hK 1 q) →
+            (∀ (K : ℕ) (hK : 1 ≤ K) (m : ℕ),
+                1 ≤ m →
+                  m < K * (n + 1) →
+                    ∀ (q : SyncBlock.SyncQ n k K),
+                      QAdvance (SyncBlock.step0 hn f) (SyncBlock.step1 hn f)
+                          (fun p => SyncBlock.syncPi hn f p * g K hK m p) q =
+                        SyncBlock.syncPi hn f q * g K hK (m + 1) q) →
+              (∀ (K : ℕ) (hK : 1 ≤ K) (m : ℕ),
+                  1 ≤ m →
+                    m ≤ K * (n + 1) →
+                      ↑(blockW f) / (↑n + 3 / 2) ≤ ∑ q, ↑(SyncBlock.syncPi hn f q) * ↑(g K hK m q) ^ 2) →
+                SyncLower.SyncMachineLower hn f
+syncRateC_div_log_tendsto_of_good_blocks : (∀ (δ : ℝ),
+    0 < δ →
+      ∃ n k f,
+        1 ≤ n ∧
+          2 ≤ k ∧
+            Function.Surjective f ∧
+              SyncBlockFamily n k f ∧ 2 - δ < (↑n + 1) / (↑n + 3 / 2) * (↑(blockW f) / Real.log (2 * ↑k))) →
+  Filter.Tendsto (fun r => syncRateC r / Real.log ↑r) Filter.atTop (nhds 2)
+'ExtraReview.sharpA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExtraReview.bound_alg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExtraReview.missedMI' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathlibEnv.V6R23Close.PathWeights.iterVec_at_state' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathlibEnv.V6R23Close.PathWeights.signed_and_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathlibEnv.V6R23Close.PathWeights.wordScore_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathlibEnv.V6R23Close.Energy.total_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathlibEnv.V6R23Close.Energy.lower_of_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathlibEnv.V6R23Close.EnergyGeneric.half_preMass_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathlibEnv.V6R23Close.EnergyGeneric.stepLoss_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathlibEnv.V6R23Close.EnergyGeneric.stepLoss_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathlibEnv.V6R23Close.EnergyGeneric.energy_telescope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathlibEnv.V6R23Close.EnergyBudget.sealBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathlibEnv.V6R23Close.EnergyBudget.sealLoss_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathlibEnv.V6R23Close.EnergyBudget.sealLoss_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathlibEnv.V6R23Close.EnergyBudget.Davg_mul_syncPi_fresh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathlibEnv.V6R23Close.EnergyBudget.Davg_mul_syncPi_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathlibEnv.V6R23Close.EnergyBudget.sum_prefix_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathlibEnv.V6R23Close.EnergyBudget.Davg_sum_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathlibEnv.V6R23.joint_high_gt_five_sixteenths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathlibEnv.V6R23.joint_J2_strict_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathlibEnv.V6R23.JointCode.jointCode_J3_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathlibEnv.V6R23.ReadoutBridge.bridge_sum_eq_JdPhi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathlibEnv.V6R23.rotating_scorecard_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathlibEnv.V6R23.cover_to_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathlibEnv.V6R23.rateC_div_log_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathlibEnv.V6R23.WindowRate.avgLag_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathlibEnv.V6R23.SyncExact.syncLam_hasSum_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathlibEnv.V6R23.SyncExact.sync_tail_all_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathlibEnv.V6R23.SyncBlock.sync_stationary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathlibEnv.V6R23.SyncLower.syncMachine_isSyncWord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathlibEnv.V6R23.SyncLower.syncMachineLower_of_readhead' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathlibEnv.V6R23.syncRateC_div_log_tendsto_of_good_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathlibEnv.V6R23Close.RealReadout.phaseScoreR_le_phaseSup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathlibEnv.V6R23Close.RealReadout.scoreLagR_le_layers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathlibEnv.V6R23Close.RealReadout.real_bridge_sum_le_JdPhi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathlibEnv.V6R23Close.RealReadout.real_bridge_sum_eq_JdPhi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathlibEnv.V6R23Close.RealReadout.path_sup_sum_eq_JdPhi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathlibEnv.V6R23Close.RealReadout.wordScore_eq_scoreLagR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathlibEnv.V6R23Close.RealConsequences.JdPhi_two_eq_J2Joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathlibEnv.V6R23Close.RealConsequences.JdPhi_two_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathlibEnv.V6R23Close.RealConsequences.JdPhi_two_lt_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathlibEnv.V6R23Close.RealConsequences.JdPhi_jointCodePhi_three' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathlibEnv.V6R23Close.RealConsequences.JdPhi_jointCodePhi_two_lt_three' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathlibEnv.V6R23Close.RealConsequences.JdPhi_jointCodePhi_three_eq_real_total' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathlibEnv.V6R23Close.SyncEfficiency.exists_efficient_block_strict' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathlibEnv.V6R23Close.SyncEfficiency.good_blocks_of_all_family' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathlibEnv.V6R23Close.SyncLimit.syncRateC_div_log_tendsto_of_all_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathlibEnv.V6R23Close.SyncLimit.syncRateC_div_log_tendsto_of_all_family' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathlibEnv.V6R23Close.SyncLimit.syncRateC_div_log_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+A=0

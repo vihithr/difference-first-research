@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第 128 题 · 差异优先记忆实验室</title>
+<style>
+:root{--ink:#132f30;--dark:#102e30;--sage:#a3e2c3;--rust:#b34421;--orange:#ff9468;--paper:#f8f6ee;--line:#ced2c6;--mono:"Cascadia Mono",Consolas,monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth;background:var(--paper);color:var(--ink)}body{margin:0;font:16px/1.75 "Microsoft YaHei",PingFang SC,sans-serif}
+main,header,footer{width:min(1140px,92%);margin:auto}h1,h2,h3,p{margin:0}button,input{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation}button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #eb6737;outline-offset:3px}a{color:inherit;text-underline-offset:5px}header,footer,.row,.label,.topper{display:flex;align-items:center;justify-content:space-between;gap:10px}header{padding:19px 0 16px;border-bottom:1px solid var(--line);font-size:14px}header a{font-size:13px;text-decoration:none}header b{letter-spacing:1px}.brand{display:flex;align-items:center;gap:10px}.brand span{padding-left:13px;border-left:1px solid #b6beb2;color:#4c615a}.intro{padding:38px 0 28px}h1,h2{line-height:1.28;letter-spacing:-.045em}h1{font-size:clamp(34px,4.4vw,63px)}h1 i{color:var(--rust);font-style:normal;white-space:nowrap}h2{font-size:clamp(28px,3vw,41px)}.intro p,.lead{margin-top:13px;color:#435a56;font-size:17px;line-height:1.8}.intro p{max-width:940px}.board{display:grid;grid-template-columns:1.2fr 1fr;background:var(--dark);border-radius:18px;color:#fffcf3;overflow:hidden;box-shadow:0 10px 30px #123c2b0c}
+.exam,.score{min-width:0;padding:28px 32px}.exam{border-right:1px solid #34524f}.topper{font-weight:bold;font-size:17px}.count{font:14px var(--mono);color:var(--sage)}#grid{display:grid;grid-template-columns:repeat(16,1fr);gap:4px;margin:18px 0 15px}.tile{background:#204342;color:#d4e6dc;min-width:0;border-radius:5px;padding:0;height:clamp(26px,2.2vw,33px);font:13px var(--mono);border:1px solid #345653}.tile:hover{border-color:var(--sage);background:#355d55}.tile[aria-pressed=true]{color:#112f2d;background:var(--sage);font-weight:bold;border-color:var(--sage)}.tile:last-child{border-color:var(--orange);color:var(--orange)}.tile:last-child[aria-pressed=true]{background:var(--orange);color:#302217}.legend{display:flex;align-items:center;gap:16px;color:#c4d5d2;font-size:13px}.legend span:before{content:"";display:inline-block;background:#547f73;width:10px;height:10px;border-radius:2px;margin-right:7px}.legend span:last-child:before{background:var(--orange)}.score{display:flex;flex-direction:column}.score .count{color:var(--orange);letter-spacing:.06em}.score h3{font-size:23px;line-height:1.4;margin:6px 0 4px}.question{font-size:14px;color:#c2d6ce;min-height:50px}.meters{padding:4px 0 14px}.label{margin:8px 0 5px;font-size:15px;font-weight:bold}.label strong{font:600 30px/1.1 var(--mono);letter-spacing:-1px}.track{height:12px;background:#33504e;border-radius:3px;overflow:hidden}.track i{display:block;height:100%;background:var(--sage);transition:width .2s}.track:last-child i{background:var(--orange)}#explain{font-size:14px;color:#dcebe5;line-height:1.75;padding-top:12px;border-top:1px solid #35514e}.quick{display:flex;flex-wrap:wrap;gap:7px;margin-top:auto;padding-top:16px}.quick button{font-size:13px;padding:4px 11px;border:1px solid #66847c;border-radius:6px;background:none}.quick button:hover{background:#395954}.quick button:last-child{color:var(--orange);border-color:#bb7a56}
+section{margin:55px 0 0;padding-top:36px;border-top:1px solid var(--line)}section#case{margin-top:40px;border:none;padding:0}.lead{max-width:850px}.witness{display:grid;grid-template-columns:1.37fr 1fr;gap:40px;align-items:center;margin-top:24px}.bits{display:grid;grid-template-columns:55px repeat(7,1fr);align-items:center;gap:6px;text-align:center}.bits button,.slot{padding:0;line-height:52px;font-size:26px;background:white;border:1px solid #c5ccc2;border-radius:7px;font-family:var(--mono)}.bits button:hover{border-color:#b34421}.bits button.target{color:white;background:var(--rust);border-color:var(--rust)}.bits .title{text-align:left;font-weight:bold}.slot{font-size:23px;background:#deece1;border:none;color:#1c553f}.slot.hidden{background:none;color:#7e847c;border:1px dashed #bfc7bd}.slot.ask{box-shadow:inset 0 0 0 2px var(--rust);border-color:transparent}.pos{font:14px var(--mono);padding:2px 0}.pos.hot{font-weight:bold;color:var(--rust)}.hint{color:#586b63;font-size:13px;margin-top:9px}.note{font-size:16px}.note b{color:var(--rust)}.note h3{font-size:21px;margin-bottom:9px}.note button,.plain{font-weight:bold;display:inline-block;border:1px solid var(--ink);border-radius:6px;padding:6px 14px;background:none;margin-top:14px;font-size:14px}.note button:hover{color:var(--paper);background:var(--ink)}.tablebox{margin:17px 0;overflow:auto}table{width:100%;text-align:center;border-collapse:collapse;font:15px/2.2 var(--mono);min-width:580px}td,th{border-bottom:1px solid var(--line);padding:3px 7px}th:first-child{text-align:left}#rules .mark{background:#f9dac8}.formula{font:600 21px/1.55 var(--mono);letter-spacing:-.03em;padding:12px 0 4px}.two{display:grid;grid-template-columns:1fr 1fr;gap:55px;margin-top:22px}.two>div:first-child{border-right:1px solid var(--line);padding-right:40px}.two h3{font-size:18px}.two p{margin-top:8px}.tally{display:flex;gap:5px;margin:14px 0}.tally i{display:grid;place-items:center;flex:1;max-width:40px;height:35px;border-radius:5px;color:#184f3c;background:#c9e9d6;font:18px var(--mono);font-style:normal}.tally i.neg{color:#833820;background:#fadbc7}.wide{display:grid;grid-template-columns:1fr 1.15fr;align-items:center;gap:50px;background:#e7ebdf;padding:30px 34px;border-radius:15px;margin-top:24px}.wide label{font-size:16px;font-weight:bold}.wide input{width:100%;accent-color:#195c4b;cursor:pointer;margin:18px 0 5px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:20px}.stats b{display:block;font:600 clamp(20px,2.4vw,30px)/1.4 var(--mono);letter-spacing:-.045em}.stats div{font-size:14px}.stats div:last-child{color:var(--rust)}#n{color:var(--rust);font:600 26px var(--mono)}details{margin-top:24px;border-top:1px solid var(--line);padding:14px 0}summary{cursor:pointer;font-weight:bold}details p{margin:13px 0;color:#344d48}footer{padding:20px 0 36px;border-top:1px solid var(--line);color:#536760;font-size:13px;margin-top:40px}footer span:last-child{font:13px var(--mono)}code{font-family:var(--mono);overflow-wrap:anywhere}noscript{display:block;color:var(--rust)}[hidden]{display:none!important}
+@media(max-width:1020px){.board{grid-template-columns:1.25fr 1fr}.exam,.score{padding:23px 19px}.tile{font-size:11px;height:28px}#grid{gap:3px}.witness{gap:18px}.bits{grid-template-columns:40px repeat(7,1fr)}.bits button,.slot{line-height:43px}.wide{gap:23px;padding:25px}.stats{gap:13px}}
+@media(max-width:820px){.intro{padding-top:26px}.board,.two,.wide,.witness{grid-template-columns:1fr}.score{grid-row:1;border-bottom:1px solid #34524f}.exam{border:none}.intro p,.lead{font-size:15px}.question{min-height:0}.meters{padding:2px 0 14px}.tile{font-size:13px;height:32px}.two{gap:23px}.two>div:first-child{padding:0;border:none}.stats b{font-size:25px}section{margin:36px 0 0;padding-top:29px}.wide{padding:21px}.brand span{display:none}.score h3{font-size:21px}}
+@media(max-width:550px){main,header,footer{width:91%}header{padding-top:15px}.intro{padding-bottom:20px}h1 i{display:block}h1{font-size:clamp(29px,7.6vw,40px)}#grid{grid-template-columns:repeat(8,1fr)}.exam,.score{padding:20px 16px}.bits{grid-template-columns:34px repeat(7,1fr);gap:4px}.bits button,.slot{line-height:39px;font-size:20px}.bits .title{font-size:14px}.legend{gap:9px;font-size:12px}.count{font-size:12px}.quick button{padding:6px 10px}.stats{grid-template-columns:.85fr 1.15fr}.stats b{font-size:20px}.tally i{height:30px}.wide{padding:18px}footer{align-items:flex-start;flex-direction:column}.topper{font-size:16px}}
+.mini{display:none}
+@media(max-width:820px){.mini{display:flex;position:sticky;top:0;z-index:1;justify-content:space-between;align-items:center;gap:5px;padding:9px 0;color:#dcebe5;background:var(--dark);font-size:13px}.mini b{color:var(--orange);font:600 14px var(--mono)}#grid{margin-top:5px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="brand"><svg width="32" height="29" viewBox="0 0 32 29" aria-hidden="true"><path fill="#19483e" d="M0 3H6V26H0ZM9 9H15V26H9ZM18 0H24V26H18Z"/><circle cx="28.5" cy="22.5" r="3.5" fill="#bf4d24"/></svg><b>差异优先</b><span>在线记忆实验室</span></div><a href="#theory">查看构造与验证 ↓</a></header>
+<main>
+<div class="intro">
+<h1>127 道题，逐题同分。<i>第 128 题呢？</i></h1>
+<p>两台 40 态机器读同一串公平硬币。考遍最近七位的奇偶组合，连每题的后验分布都相同。</p>
+</div>
+<noscript>此实验需要在浏览器中启用 JavaScript，所有计算均在本地完成。</noscript>
+<div id="error" hidden>分组或后继检查没有通过，已停止展示。</div>
+<div class="board" id="board">
+<div class="exam">
+<div class="topper"><span>选一道题比较</span><span id="equal" class="count"></span></div>
+<div class="mini"><span id="chosen"></span><b id="compare"></b></div>
+<div id="grid" role="group" aria-label="切换第 1 至 128 题"></div>
+<div class="legend"><span>奇偶题 · 按位掩码编号</span><span>查表题 · 固定规则</span></div>
+</div>
+<div class="score">
+<div aria-live="polite">
+<div class="row"><b id="qno" class="count"></b><span style="font-size:13px;color:#c3d9d0">最优正确率</span></div>
+<h3 id="qt"></h3><div id="qd" class="question"></div>
+<div class="meters">
+<div class="label">甲机<strong id="acA"></strong></div><div class="track"><i id="mA"></i></div>
+<div class="label">乙机<strong id="acB"></strong></div><div class="track"><i id="mB"></i></div>
+</div>
+<div id="explain"></div></div>
+<div class="quick"><button data-i="16">问第 5 位</button><button data-i="48">问第 5、6 位</button><button data-i="128">查表题</button></div>
+</div>
+</div>
+<section id="case">
+<h2>只翻转一位，看谁会察觉</h2>
+<p class="lead">第 128 题用最近四位组成地址，查表选出第 5、6 或 7 位。试着点任意一位，或只翻转橙色的目标位。</p>
+<div class="witness">
+<div><div class="bits" id="bits"></div><p class="hint">从左到右：最老 → 最新。数字为保存的位，点表示未保存。</p></div>
+<div class="note"><h3 id="addr"></h3><p id="story" aria-live="polite"></p><button id="flip">翻转目标位</button> <button id="reset">还原示例</button></div>
+</div>
+<details id="theory"><summary>展开完整的 16 列规则与状态检查</summary>
+<div class="tablebox"><table id="rules"></table></div>
+<p>掩码的 1、2、4 分别代表保留第 5、6、7 位，可以相加。两台机器都完整保留地址 w，各另存 1 或 2 位。每行有 12 列存 1 位、4 列存 2 位，所以状态数是 12 × 2 + 4 × 4 = 40。</p>
+<p>下一位 b 到来时，更新地址 w′ = (2w + b) mod 16。把旧掩码下保留的值左移一位，补入 w 的最高位，再与新掩码按位与。所有落在同一状态的历史，在同一个新输入下都必须去往同一后继。</p>
+<p id="verify"></p><p>第 1–127 题以编号的二进制展开选位，最低位对应最新位。把各位映成 ±1 后相乘。给定状态，程序对落入该状态的全部历史取均值，并按历史数加权。涉及更老位置的非空奇偶题中，翻转任一超出七位的入选位不改变状态，却翻转答案，后验均值恒为零。</p>
+</details>
+</section>
+<section>
+<h2>成绩单漏掉的是哪一列？</h2>
+<p class="lead">两机都在 16 个地址中的 10 个保留第 5 位。只看这 10 个地址，最新一位是 1 记作「+」，是 0 记作「−」。</p>
+<div class="two">
+<div><h3>甲机 · 第 5 位可读的地址</h3><div class="tally" id="ta"></div><div class="formula" id="fa"></div></div>
+<div><h3>乙机 · 第 5 位可读的地址</h3><div class="tally" id="tb"></div><div class="formula" id="fb"></div></div>
+</div>
+<p class="lead">把「第 5 位」和「第 1、5 位的乘积」在同一段历史上的后验均值相乘，再取平均，就得到上面这个交叉项。保留每题各自的分布，会丢失它们如何一起变化。</p>
+</section>
+<section>
+<h2>这道题可以放大多少倍？</h2>
+<p class="lead">把连续输入轮流分给 k 条子流，每条各做一次查表题。整机每步更新末槽，再把它移到首位。每个状态仍然只依靠上一步和一个新输入更新。</p>
+<div class="wide">
+<div><div class="row"><label for="copies">子流数 k</label><output id="n" for="copies">10</output></div><input type="range" min="1" max="20" value="10" id="copies"><div class="row hint"><span>1 条</span><span>20 条</span></div></div>
+<div class="stats"><div>甲整串全对<b>100%</b></div><div>乙整串全对<b id="bestB"></b></div><div>互信息差<b id="gap"></b></div><div>至少一侧估错<b id="miss"></b></div></div>
+</div>
+<p class="lead" id="amplify"></p>
+<details><summary>为什么 k 增大后，所有奇偶题还能逐项同律？</summary>
+<p>任意一道全局奇偶题都能按位置所属的子流拆成若干个乘积。给定整个元组状态后，各子流的条件均值相乘就是全局条件均值。每个子流的分布都逐题一致，子流又相互独立，结果因此同律。查表题则在甲中逐位确定，在乙中逐位独立均匀。</p>
+<p>本页穷举的是单机的 128 段等可能历史。滑杆用一般定理计算，不会在浏览器里建立 40 的 k 次方个状态。Lean 入口：<code>MathlibEnv.V6R23.rotating_scorecard_separation</code> 与 <code>ExtraReview.missedMI</code>。</p>
+</details>
+</section>
+</main>
+<footer><span>差异优先研究 · vihi × Astra × DeepSeek</span><span>V6R23 &nbsp; / &nbsp; 2026.12.16</span></footer>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const A=[3,2,4,5,1,1,2,3,1,2,2,1,1,1,4,3],B=[1,1,3,3,2,2,1,1,4,1,5,4,2,2,3,1],H=[6,6,7,7,5,5,6,6,5,6,6,5,5,5,7,6];
+const bit=(x,m)=>(x>>(m-1))&1, sign=(x,m)=>2*bit(x,m)-1;
+const positions=u=>[1,2,3,4,5,6,7].filter(m=>bit(u,m));
+const words=Array.from({length:128},(_,i)=>i);
+function check(p){if(!p){$('error').hidden=false;$('board').hidden=true;throw Error('有限复算失败')}}
+function model(mask){
+  const state=x=>((x&15)<<3)|((x>>4)&mask[x&15]);
+  const cells=new Map();
+  for(const x of words){
+    const s=state(x); if(!cells.has(s))cells.set(s,[]); cells.get(s).push(x);
+  }
+  check(cells.size===40);
+  function move(s,b){
+    const w=s>>3, v=(2*w+b)%16;
+    return (v<<3)|((2*(s&7)+(w>>3))&mask[v]);
+  }
+  for(const x of words)for(const b of [0,1])check(move(state(x),b)===state((2*x+b)%128));
+  for(const x of words)for(const s of cells.keys()){
+    let end=s; for(let j=7;j>0;j--)end=move(end,bit(x,j)); check(end===state(x));
+  }
+  function answer(u){
+    const subset=positions(u);
+    const test=x=>u===128?sign(x,H[x&15]):subset.reduce((p,m)=>p*sign(x,m),1);
+    const law=[0,0,0], z=new Map();let win=0;
+    for(const [q,history] of cells){
+      const sum=history.reduce((s,x)=>s+test(x),0);
+      const mean=sum/history.length;
+      check([-1,0,1].includes(mean));
+      law[mean+1]+=history.length;
+      z.set(q,mean);win+=(history.length+Math.abs(sum))/2;
+    }
+    return {law,z,win};
+  }
+  const tasks=[null,...words.map((_,i)=>answer(i+1))];
+  let gram=0;
+  for(const [s,xs] of cells)gram+=tasks[16].z.get(s)*tasks[17].z.get(s)*xs.length/128;
+  return {state,cells,tasks,gram}
+}
+const ma=model(A), mb=model(B);
+const same=ma.tasks.slice(1,128).filter((task,i)=>task.law.every((n,j)=>n===mb.tasks[i+1].law[j])).length;
+check(same===127&&ma.gram===1/8&&mb.gram===0&&ma.tasks[128].win===128&&mb.tasks[128].win===64);
+$('equal').textContent=same+' / 127 逐题同律';
+$('verify').textContent='本地复算通过：每台机器 '+ma.cells.size+' 态、'+ma.cells.size*2+' 条带标号后继。128 个七位词均把任意初态送到相应目标态。';
+function select(u){
+  const a=ma.tasks[u], b=mb.tasks[u], last=u===128;
+  for(const btn of $('grid').children)btn.setAttribute('aria-pressed',Number(btn.dataset.i)===u?'true':'false');
+  $('qno').textContent='第 '+u+' 题';
+  const parts=positions(u);
+  $('qt').textContent=last?'最近四位，决定问哪一位':parts.length===1?'复述第 '+parts[0]+' 位':'第 '+parts.join('、')+' 位的乘积';
+  $('qd').textContent=last?'按同一张预先给定的表，复述第 5、6 或 7 位。':'位置从新到旧编号，用 +1 和 −1 表示输入。'+(parts.length===1?'直接预测入选的这一位。':'预测所有入选符号相乘的结果。');
+  for(const [name,t] of [['A',a],['B',b]]){
+    const pct=t.win/128*100+'%';$('ac'+name).textContent=pct;$('m'+name).style.width=pct;
+  }
+  $('chosen').textContent='第 '+u+' 题';
+  $('compare').textContent='甲 '+$('acA').textContent+' ｜ 乙 '+$('acB').textContent;
+  $('explain').textContent=last?'128 段等可能历史里，甲每次都存了目标位。乙每次都知道该问哪一位，却恰好没存它。':'后验均值为 −1、0、+1 的历史数，甲乙均为 '+a.law.join('、')+'。'+(a.law[1]?'其中 '+a.law[1]+' 段只能猜。':'每一段都能确定答案。');
+}
+for(let i=1;i<=128;i++){
+  const btn=document.createElement('button');btn.type='button';btn.className='tile';btn.dataset.i=i;btn.textContent=i;
+  const title=i===128?'第 128 题：查表题':'第 '+i+' 题：位置 '+positions(i).join('、');
+  btn.title=title;btn.setAttribute('aria-label',title);btn.onclick=()=>select(i);$('grid').append(btn)
+}
+document.querySelectorAll('.quick button').forEach(b=>b.onclick=()=>select(+b.dataset.i));
+select(128);
+let x=0b1010011;
+const slots=[7,6,5,4,3,2,1];
+const rowLabel=txt=>'<div class="title">'+txt+'</div>';
+$('bits').innerHTML=rowLabel('位置')+slots.map(m=>'<div class="pos" id="p'+m+'">'+m+'</div>').join('')+rowLabel('输入')+slots.map(m=>'<button id="x'+m+'"></button>').join('')+['甲','乙'].map((tag,i)=>rowLabel(tag)+slots.map(m=>'<div class="slot" id="s'+i+m+'"></div>').join('')).join('');
+function witness(){
+  const w=x&15, target=H[w], alt=x^(1<<(target-1));
+  check(ma.state(x)!==ma.state(alt)&&mb.state(x)===mb.state(alt));
+  for(const m of slots){
+    $('p'+m).classList.toggle('hot',m===target);
+    const btn=$('x'+m);btn.textContent=bit(x,m);btn.classList.toggle('target',m===target);
+    btn.setAttribute('aria-label','第 '+m+' 位，当前为 '+bit(x,m)+'，点击翻转');
+    [A,B].forEach((mask,i)=>{
+      const kept=m<=4||bit(mask[w],m-4);
+      const el=$('s'+i+m);
+      el.className='slot'+(kept?'':' hidden')+(m===target?' ask':'');
+      el.textContent=kept?bit(x,m):'·'
+    })
+  }
+  $('addr').textContent='地址 '+w.toString(2).padStart(4,'0')+' → 问第 '+target+' 位';
+  const cur=x.toString(2).padStart(7,'0'), other=alt.toString(2).padStart(7,'0');
+  $('story').innerHTML='输入 <code>'+cur+'</code>，答案是 <b>'+bit(x,target)+'</b>。只翻转目标位，得到 <code>'+other+'</code>。甲的状态改变，乙的状态不变。';
+  $('rules').innerHTML=[['地址',Array.from({length:16},(_,i)=>i)],['甲掩码',A],['乙掩码',B],['目标位',H]].map(([name,data])=>'<tr><th>'+name+'</th>'+data.map((n,i)=>'<td'+(i===w?' class="mark"':'')+'>'+n+'</td>').join('')+'</tr>').join('');
+}
+for(const m of slots)$('x'+m).onclick=()=>{x^=1<<(m-1);witness()};
+$('flip').onclick=()=>{x^=1<<(H[x&15]-1);witness()};
+$('reset').onclick=()=>{x=0b1010011;witness()};witness();
+for(const [id,mask,machine] of [['a',A,ma],['b',B,mb]]){
+  const cols=mask.map((_,i)=>i).filter(w=>mask[w]&1),plus=cols.filter(w=>w&1).length,minus=cols.length-plus;
+  check((plus-minus)/16===machine.gram);
+  $('t'+id).innerHTML=cols.map(w=>'<i title="地址 '+w+'" class="'+(w&1?'':'neg')+'">'+(w&1?'+':'−')+'</i>').join('');
+  $('f'+id).textContent='('+plus+' − '+minus+') / 16 = '+(machine.gram===0?'0':'1/8');
+}
+function scale(){
+  const k=+$('copies').value;
+  $('n').textContent=k;$('bestB').textContent='1/'+(2**k).toLocaleString('en-US');
+  $('gap').textContent=k+' bit';$('miss').textContent='≥ '+k/2+' bit';
+  $('amplify').innerHTML='每台机器有 40<sup>'+k+'</sup> 个状态。所有奇偶题的逐项后验分布仍然相同。只读这些分布的估计器只能给出同一个数，但真实互信息分别为 '+k+' 和 0 bit，至少有一侧会估错 '+k/2+' bit 或更多。';
+}
+$('copies').oninput=scale;scale();
+$('theory').addEventListener('toggle',()=>{if($('theory').open)$('theory').scrollIntoView({block:'nearest'})});
+document.querySelector('header a').onclick=()=>{$('theory').open=true};
+</script>
+</body>
+</html>

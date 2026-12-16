@@ -1,0 +1,12 @@
+=== Building MathlibEnv.V6R21.Basic via lake build ===
+[PASS] MathlibEnv.V6R21.Basic: 7 条定理/引理，公理全部在允许集内（零公理 0 条），类型与公理原文见 <build-workspace>/plan_v6\reports\verify_v6_logs\MathlibEnv.V6R21.Basic.log
+=== Building MathlibEnv.V6R21.Cerny via lake build ===
+[PASS] MathlibEnv.V6R21.Cerny: 99 条定理/引理，公理全部在允许集内（零公理 5 条），类型与公理原文见 <build-workspace>/plan_v6\reports\verify_v6_logs\MathlibEnv.V6R21.Cerny.log
+=== Building MathlibEnv.V6R21.Finite via lake build ===
+[PASS] MathlibEnv.V6R21.Finite: 83 条定理/引理，公理全部在允许集内（零公理 3 条），类型与公理原文见 <build-workspace>/plan_v6\reports\verify_v6_logs\MathlibEnv.V6R21.Finite.log
+=== Building MathlibEnv.V6R21.Frontier via lake build ===
+[PASS] MathlibEnv.V6R21.Frontier: 113 条定理/引理，公理全部在允许集内（零公理 3 条），类型与公理原文见 <build-workspace>/plan_v6\reports\verify_v6_logs\MathlibEnv.V6R21.Frontier.log
+=== Building MathlibEnv.V6R21.Gram via lake build ===
+[PASS] MathlibEnv.V6R21.Gram: 107 条定理/引理，公理全部在允许集内（零公理 1 条），类型与公理原文见 <build-workspace>/plan_v6\reports\verify_v6_logs\MathlibEnv.V6R21.Gram.log
+
+=== V6 验收汇总：5 个模块，全部通过 ===
