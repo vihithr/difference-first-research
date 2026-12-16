@@ -1,5 +1,7 @@
 # Difference-First Information Structure Research · 差异优先信息结构研究
 
+> 🌐 **Online Portal & Interactive Lab / 在线研究门户与交互实验室**：https://vihithr.github.io/difference-first-research/ （Direct 40-state lab: https://vihithr.github.io/difference-first-research/lab/）
+>
 > **Two companion repositories / 配套仓库**  
 > - **This repo (`difference-first-research`)**: Bilingual preprint, interactive HTML lab, 5-layer research map, verification reports, and Lean 4 formalizations (`V1–V6R23Close`).  
 > - **Companion textbook ([`difference-first-tutorial`](https://github.com/vihithr/difference-first-tutorial))**: Lightweight self-study curriculum (`M0–M6` foundations, `L1–L8` classic main spine from difference to information theory & deep learning, `E1–E7` research extensions, and standalone guides `04–08`).
